@@ -12,7 +12,7 @@ source:
 build:
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  number: 0
+  number: 1
 
 requirements:
   host:
@@ -20,12 +20,15 @@ requirements:
     - setuptools >=61.0.0
     - pip
   run:
-    - python >={{ python_min }}
+    - python >={{ python_min }},<3.15
     - numpy >=1.21.0
-    - gymnasium >=0.28.0
+    - gymnasium >=1.0.0
+    - typing-extensions >=4.4.0
 
 test:
   imports:
+    - gymnasium
+    - typing_extensions
     - pettingzoo
     - pettingzoo.test
   commands:
@@ -39,8 +42,8 @@ about:
   doc_url: https://pettingzoo.farama.org/
   dev_url: https://github.com/Farama-Foundation/PettingZoo
   summary: Gymnasium for multi-agent reinforcement learning.
-  license: Apache-2.0
-  license_family: Apache
+  license: MIT
+  license_family: MIT
   license_file: LICENSE
 
 extra:
